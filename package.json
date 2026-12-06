@@ -7,7 +7,8 @@
   "scripts": {
     "start": "python3 -m http.server 8080",
     "test": "node --test test/*.test.js",
-    "smoke": "node test/browser-smoke.mjs"
+    "smoke": "node test/browser-smoke.mjs",
+    "shots": "node test/_shot.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.55.0"

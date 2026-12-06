@@ -4,7 +4,9 @@ An interactive modular synthesizer for the desktop browser. Drag physical-lookin
 modules into a rack, patch them with braided cables, and play a real six-voice
 polyphonic synth — every jack carries a working audio or control signal.
 
-![stack: vanilla ES modules + Web Audio API, zero dependencies]
+![PATCHWORK mid-performance — oscilloscope trace, lit output metering, held key](docs/screenshots/playing.png)
+
+Vanilla ES modules + Web Audio API. Zero runtime dependencies.
 
 ## Run it
 
@@ -37,6 +39,24 @@ The oscilloscope responds to every stage; the LFO visibly sweeps the filter.
   automatically so the graph can never explode.
 - **Save / Load** writes and reads validated JSON patches. Your rack also
   autosaves to localStorage. **Rec** captures the master output to WebM.
+
+## Gallery
+
+**The rack at rest** — First Sound demo, fully patched: oscillator, LFO,
+filter, envelope, amplifier, master out, and a scope watching the result.
+
+![The rack at rest](docs/screenshots/rack.png)
+
+**Panel detail** — brushed aluminum, knurled rotaries with amber arcs,
+LED-window selectors, ringed jack sockets, braided cables.
+
+![Panel detail](docs/screenshots/closeup.png)
+
+**Help** — patching rules, computer-keyboard map, MIDI arming.
+
+![Help modal](docs/screenshots/help.png)
+
+Regenerate all four with `npm run shots`.
 
 ## Modules
 

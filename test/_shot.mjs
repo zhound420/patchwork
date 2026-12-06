@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 const ROOT = process.cwd();
 const PORT = 8777;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
-const OUT = process.env.OUT_DIR || '/private/var/folders/j4/wr9znhv57nx94gp3sjrk602w0000gp/T/opencode';
+const OUT = process.env.OUT_DIR || join(ROOT, 'docs/screenshots');
 
 function findChrome() {
   const base = join(homedir(), 'Library/Caches/ms-playwright');
@@ -32,8 +32,8 @@ const server = await new Promise((resolve) => {
   s.listen(PORT, '127.0.0.1', () => resolve(s));
 });
 
-const browser = await chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--force-device-scale-factor=2'] });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+const browser = await chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
 await page.goto(`http://127.0.0.1:${PORT}/index.html`, { waitUntil: 'load' });
 await page.waitForTimeout(900);
