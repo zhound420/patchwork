@@ -1,0 +1,15 @@
+{
+  "name": "patchwork",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PATCHWORK — an interactive modular synthesizer in the browser",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.js",
+    "smoke": "node test/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
